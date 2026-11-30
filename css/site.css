@@ -2,7 +2,7 @@
    1rem = one design token: 100vw/1600 on desktop, 100vw/416 at <=991px. */
 
 @font-face{font-family:"VDW Display";src:url(../assets/fonts/vdw-display.woff2) format("woff2");size-adjust:82%;font-display:block}
-@font-face{font-family:"VDW Script";src:url(../assets/fonts/vdw-script.woff2) format("woff2");size-adjust:80%;font-display:block}
+@font-face{font-family:"VDW Script";src:url(../assets/fonts/vdw-script.woff2) format("woff2");size-adjust:78%;font-display:block}
 @font-face{font-family:"VDW Sans";font-weight:400;src:url(../assets/fonts/vdw-sans-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"VDW Sans";font-weight:700;src:url(../assets/fonts/vdw-sans-700.woff2) format("woff2");font-display:swap}
 
@@ -72,7 +72,7 @@ html.lock,html.lock body{overflow:hidden}
 .b-mob{display:none}
 @media(max-width:991px){.b-desk{display:none!important}.b-mob{display:block}}
 .mk{width:48rem;height:48rem}
-.line-v{width:1px;height:208rem;background:currentColor;opacity:.5;margin:0 auto}
+.line-v{display:none}
 @media(max-width:991px){.line-v{height:176rem}}
 .cap2{text-align:center}
 .split-mask{overflow:hidden;display:block}
