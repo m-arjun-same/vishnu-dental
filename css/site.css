@@ -2,13 +2,13 @@
    1rem = one design token: 100vw/1600 on desktop, 100vw/416 at <=991px. */
 
 @font-face{font-family:"VDW Display";src:url(../assets/fonts/vdw-display.woff2) format("woff2");size-adjust:82%;font-display:block}
-@font-face{font-family:"VDW Script";src:url(../assets/fonts/vdw-script.woff2) format("woff2");size-adjust:80%;font-display:block}
+@font-face{font-family:"VDW Script";src:url(../assets/fonts/vdw-script.woff2) format("woff2");size-adjust:78%;font-display:block}
 @font-face{font-family:"VDW Sans";font-weight:400;src:url(../assets/fonts/vdw-sans-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"VDW Sans";font-weight:700;src:url(../assets/fonts/vdw-sans-700.woff2) format("woff2");font-display:swap}
 
 /* ---------- CONFIG: change colours and faces here ---------- */
 :root{
-  --cream:#ffffff; --navy:#0f2e2c; --plum:#0b3d3a; --sky:#bfe3dc; --blush:#f6c9a8; --white:#fff;
+  --cream:#ffffff; --navy:#20309A; --plum:#20309A; --sky:#20309A; --red:#BB232B; --white:#fff;
   --f-display:"VDW Display","Arial Narrow",sans-serif;
   --f-script:"VDW Script",cursive;
   --f-sans:"VDW Sans",Arial,sans-serif;
@@ -38,7 +38,7 @@ html.lenis,html.lenis body{height:auto}
 html.lock,html.lock body{overflow:hidden}
 
 /* themes */
-.on-brand{--bg:var(--sky);--fg:var(--navy)}
+.on-brand{--bg:var(--sky);--fg:var(--white)}
 .on-color{--bg:var(--plum);--fg:var(--white)}
 .on-dark{--bg:var(--plum);--fg:var(--cream)}
 .on-brand,.on-color,.on-dark{color:var(--fg)}
@@ -72,7 +72,7 @@ html.lock,html.lock body{overflow:hidden}
 .b-mob{display:none}
 @media(max-width:991px){.b-desk{display:none!important}.b-mob{display:block}}
 .mk{width:48rem;height:48rem}
-.line-v{width:1px;height:208rem;background:currentColor;opacity:.5;margin:0 auto}
+.line-v{display:none}
 @media(max-width:991px){.line-v{height:176rem}}
 .cap2{text-align:center}
 .split-mask{overflow:hidden;display:block}
@@ -85,7 +85,7 @@ html.js [data-rv]:not(.rv-in),html.js .hero [data-rv]:not(.rv-in){visibility:hid
 /* placeholders: every photo slot, exact slot size. Swap by listing the file in js/config.js */
 .ph{position:relative;width:100%;height:100%;overflow:hidden;background:#cdd2cf;color:var(--navy);background-size:cover;background-position:center}
 .on-brand .ph.mid{background-color:#8fc4b8}
-.ph.dark{background-color:#0f2e2c;color:var(--cream)}
+.ph.dark{background-color:#20309A;color:var(--cream)}
 .ph.plumph{background-color:var(--sky)}
 .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .5px),currentColor calc(50% - .5px),currentColor calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(to bottom right,transparent calc(50% - .5px),currentColor calc(50% - .5px),currentColor calc(50% + .5px),transparent calc(50% + .5px));opacity:.14}
 .ph::after{content:"PHOTO SLOT · " attr(data-slot) "\A" attr(data-subject) "\A" attr(data-size) " px";white-space:pre;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 11rem/1.6 var(--f-sans);letter-spacing:.048em;text-transform:uppercase;text-align:center;padding:10rem 16rem;border:1px solid currentColor;background:inherit;background-image:none}
@@ -180,7 +180,7 @@ html:not(.js) .pre,.pre.done{display:none}
 .hero_s{position:relative;height:var(--vh);display:flex;flex-direction:column;align-items:center;z-index:2;pointer-events:none}
 .hero_s>*{pointer-events:auto}
 .hero_logo{margin-top:var(--pad);display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
-.hero_a{margin:-8rem 0 0 0;transform:rotate(-6deg)}
+.hero_a{margin:-8rem 0 0 0;transform:rotate(-6deg);position:relative;z-index:3}
 .hero_title{position:relative;margin-top:24rem;width:calc(var(--col)*6 + var(--gap)*5);display:flex;flex-direction:column;align-items:center;text-align:center;gap:16rem}
 .hero_sub{max-width:420rem}.hero_cta{margin-top:8rem;height:48rem;padding:0 32rem}.hero_cta i{background:var(--cream)}
 @media(hover:hover){.hero_cta:hover{color:var(--navy)}}
@@ -532,3 +532,17 @@ html:not(.js) .pre,.pre.done{display:none}
 @media(max-width:991px) and (orientation:landscape) and (pointer:coarse){.land{position:fixed;inset:0;z-index:20000;background:var(--plum);color:var(--cream);display:flex;flex-direction:column;gap:24rem;align-items:center;justify-content:center}}
 
 @media(prefers-reduced-motion:reduce){.mq,.pin::after{animation:none}}
+
+/* ---------- palette: royal blue ground, white, tomato red for action only ---------- */
+.book{background:var(--white);color:var(--navy);--fg:var(--navy)}
+.cbtn{background:var(--red);color:var(--white)}
+.pbtn i{background:var(--red)}
+@media(hover:hover){.pbtn:hover{color:var(--white);border-color:var(--red)}}
+.hero_cta{background:var(--red);border-color:var(--red);color:var(--white)}.hero_cta i{background:var(--white)}
+@media(hover:hover){.hero_cta:hover{color:var(--red);border-color:var(--white)}}
+.pre_leaf{color:var(--red)}
+.hero_logo{position:relative}
+.hero_logo .h1{position:relative}
+.hero_l1{z-index:1}.hero_l2{z-index:3}
+.hero_tooth{position:absolute;left:50%;top:50%;width:300rem;height:300rem;margin:-158rem 0 0 -150rem;z-index:2;color:var(--red);overflow:visible}
+@media(max-width:991px){.hero_tooth{width:170rem;height:170rem;margin:-92rem 0 0 -85rem}}
