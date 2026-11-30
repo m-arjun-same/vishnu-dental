@@ -190,7 +190,7 @@ html:not(.js) .pre,.pre.done{display:none}
 .hero_tabs button{opacity:.3;transition:opacity .4s var(--out)}.hero_tabs button.is-on,.hero_tabs button:hover{opacity:1}
 .hero_b{position:absolute;left:0;right:0;top:calc(var(--vh)*1.44 - 288rem);height:288rem;padding-top:53rem;display:flex;justify-content:center}
 @media(max-width:991px){
-  .hero_area{height:calc(var(--vh)*1.8 + 50vw)}.hero_area>.zones{height:calc(var(--vh)*.8 + 50vw)}
+  .hero_area{height:calc(var(--vh)*2.2 + 50vw)}.hero_area>.zones{height:calc(var(--vh)*1.2 + 50vw)}
   .hero_bg{height:var(--vh)}
   .hero_logo{margin-top:128rem}.hero_a{margin:-4rem 0 0 0}
   .hero_title{margin-top:16rem;width:100%;gap:12rem}.hero_tabs,.hero_cta{display:none}.hero_sub{max-width:300rem}.arch1_title{top:10vw}
