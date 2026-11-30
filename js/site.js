@@ -333,6 +333,12 @@
   $$('[data-close]').forEach(function (b) { if (b.tagName !== 'A') b.addEventListener('click', function () { closeAll(); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
 
+  /* ---------- phones: the round logo steps aside once you leave the hero ---------- */
+  (function () {
+    var on = false;
+    window.addEventListener('scroll', function () { var s = window.scrollY > window.innerHeight * 0.6; if (s !== on) { on = s; document.documentElement.classList.toggle('is-scrolled', s); } }, { passive: true });
+  })();
+
   /* ---------- about: reveal once in view, rotating text ---------- */
   (function () {
     var ab = $('.ab'); if (!ab) return;
