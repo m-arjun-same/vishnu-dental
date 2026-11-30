@@ -230,7 +230,7 @@
       if (ctn && mobile) return;   // content parallax is desktop-only (reference columns sit flush at 390px)
       gsap.fromTo(el, { yPercent: p[0] }, { yPercent: p[1], ease: 'none', scrollTrigger: st({ trigger: el.parentNode, start: ctn ? 'top 125%' : 'top bottom', end: ctn ? 'bottom -25%' : 'bottom top', scrub: k === 'img-in' ? true : 0.5 }) });
     });
-    gsap.fromTo('.aer_bg_in', { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: st({ trigger: '.aer', start: 'top bottom', end: 'bottom top', scrub: 0.25 }) });
+    if ($('.aer_bg_in')) gsap.fromTo('.aer_bg_in', { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: st({ trigger: '.aer', start: 'top bottom', end: 'bottom top', scrub: 0.25 }) });
     // S05 horizontal track (desktop only)
     gsap.fromTo('.loc_info_s', { opacity: 0, scale: 0.75, yPercent: -20 }, { opacity: 1, scale: 1, yPercent: 0, ease: 'none', scrollTrigger: st({ trigger: '.loc', start: 'top 30%', end: 'top top', scrub: 0.5 }) });
     var lines = $$('.loc_title span'), a = [-5, 25, -15], b = [5, -25, 25];
@@ -243,7 +243,7 @@
     gsap.set(route, { clipPath: 'inset(0% 100% 0% 0%)' });
     new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { ob.disconnect(); gsap.to(route, { clipPath: 'inset(0% 0% 0% 0%)', duration: 2.4, ease: E.Out, delay: 0.8 }); } }, { threshold: 0.4 }).observe(route.parentNode);
     // S06 mobile: drag sideways
-    if (mobile) {
+    if (mobile && $('.aer_bg_in')) {
       var bg = $('.aer_bg_in'), x0 = 0, cx = 0, lim = function () { return (bg.offsetWidth - vw()) / 2; };
       bg.addEventListener('pointerdown', function (e) { x0 = e.clientX - cx; bg.setPointerCapture(e.pointerId); });
       bg.addEventListener('pointermove', function (e) { if (!bg.hasPointerCapture(e.pointerId)) return; cx = Math.max(-lim(), Math.min(lim(), e.clientX - x0)); gsap.to(bg, { x: cx, duration: 0.4, ease: E.Out }); });
@@ -332,6 +332,33 @@
   $$('[data-open]').forEach(function (b) { b.addEventListener('click', function () { openModal(b.dataset.open); }); });
   $$('[data-close]').forEach(function (b) { if (b.tagName !== 'A') b.addEventListener('click', function () { closeAll(); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+
+  /* ---------- about: reveal once in view, rotating text ---------- */
+  (function () {
+    var ab = $('.ab'); if (!ab) return;
+    new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { ob.disconnect(); ab.classList.add('is-in'); } }, { threshold: 0.25 }).observe(ab);
+    var its = $$('.ab_it', ab), dots = $$('.ab_dots button', ab), cur = 0, tm;
+    function go(n) { cur = (n + its.length) % its.length; its.forEach(function (x, i) { x.classList.toggle('is-on', i === cur); }); dots.forEach(function (x, i) { x.classList.toggle('is-on', i === cur); }); clearInterval(tm); tm = setInterval(function () { go(cur + 1); }, 5000); }
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i); }); });
+    go(0);
+  })();
+
+  /* ---------- care showcase: reveal, thumbnail switch, scroll drift ---------- */
+  (function () {
+    var r = $('.res'); if (!r) return;
+    new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { ob.disconnect(); r.classList.add('is-in'); } }, { threshold: 0.2 }).observe(r);
+    var bigs = $$('.res_big .ph', r), ths = $$('.res_th', r), cap = $('.res_cap span', r), cur = 0;
+    function go(i) {
+      if (i === cur) return; cur = i;
+      bigs.forEach(function (x, k) { x.classList.toggle('is-on', k === i); }); ths.forEach(function (x, k) { x.classList.toggle('is-on', k === i); });
+      cap.style.opacity = 0; setTimeout(function () { cap.textContent = ths[i].dataset.cap; cap.style.opacity = 1; }, 300);
+    }
+    var hov = window.matchMedia('(hover:hover)').matches;
+    ths.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); if (hov) t.addEventListener('mouseenter', function () { go(i); }); });
+    var stg = { trigger: r, start: 'top bottom', end: 'bottom top', scrub: true };
+    gsap.fromTo('.res_ghost', { xPercent: 14 }, { xPercent: -6, ease: 'none', scrollTrigger: stg });
+    gsap.fromTo('.res_big_in', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: Object.assign({}, stg) });
+  })();
 
   /* ---------- hero art: image source, pointer tilt, hover / tap pop ---------- */
   $$('[data-img]').forEach(function (el) { var f = el.dataset.img; el.src = (window.VDW_IMG || {})[f] || 'assets/img/' + f; });

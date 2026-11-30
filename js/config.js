@@ -10,7 +10,7 @@ window.VDW = {
   // e.g. 'hero-a': 'hero-a.jpg'
   photos: {
     
-    'promise-1':'front.jpg','promise-2':'chair.jpg','promise-3':'care-wide.jpg',
+    'res-1':'care.jpg','res-2':'chair.jpg','res-3':'xray-portrait.jpg','res-4':'reception.jpg','about-1':'room.jpg','about-2':'care.jpg','about-3':'waiting-portrait.jpg','about-4':'reception.jpg','promise-1':'front.jpg','promise-2':'chair.jpg','promise-3':'care-wide.jpg',
     'quote-cutout':'night.jpg',
     'location-portrait':'waiting-portrait.jpg','location-wide':'room.jpg',
     'service-1':'care.jpg','service-2':'xray-portrait.jpg','service-3':'window-portrait.jpg',
