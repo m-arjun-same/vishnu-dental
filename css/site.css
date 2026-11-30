@@ -1,15 +1,15 @@
 /* Vishnu Dental Wellness — V1. Own code, written from the measured spec.
    1rem = one design token: 100vw/1600 on desktop, 100vw/416 at <=991px. */
 
-@font-face{font-family:"VDW Display";src:url(../assets/fonts/vdw-display.woff2) format("woff2");font-display:block}
-@font-face{font-family:"VDW Script";src:url(../assets/fonts/vdw-script.woff2) format("woff2");font-display:block}
+@font-face{font-family:"VDW Display";src:url(../assets/fonts/vdw-display.woff2) format("woff2");size-adjust:82%;font-display:block}
+@font-face{font-family:"VDW Script";src:url(../assets/fonts/vdw-script.woff2) format("woff2");size-adjust:80%;font-display:block}
 @font-face{font-family:"VDW Sans";font-weight:400;src:url(../assets/fonts/vdw-sans-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"VDW Sans";font-weight:700;src:url(../assets/fonts/vdw-sans-700.woff2) format("woff2");font-display:swap}
 
 /* ---------- CONFIG: change colours and faces here ---------- */
 :root{
   --cream:#ffffff; --navy:#17233b; --plum:#340c24; --sky:#b5cedb; --blush:#f8bbcb; --white:#fff;
-  --f-display:"VDW Display","Times New Roman",serif;
+  --f-display:"VDW Display","Arial Narrow",sans-serif;
   --f-script:"VDW Script",cursive;
   --f-sans:"VDW Sans",Arial,sans-serif;
   --out:cubic-bezier(.25,1,.5,1); --inout:cubic-bezier(.75,0,.25,1);
