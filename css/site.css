@@ -3,6 +3,7 @@
 
 @font-face{font-family:"VDW Display";src:url(../assets/fonts/vdw-display.woff2) format("woff2");size-adjust:82%;font-display:block}
 @font-face{font-family:"VDW Script";src:url(../assets/fonts/vdw-script.woff2) format("woff2");size-adjust:78%;font-display:block}
+@font-face{font-family:"VDW Caps";font-weight:300;src:url(../assets/fonts/vdw-caps-300.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"VDW Sans";font-weight:400;src:url(../assets/fonts/vdw-sans-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"VDW Sans";font-weight:700;src:url(../assets/fonts/vdw-sans-700.woff2) format("woff2");font-display:swap}
 
@@ -532,3 +533,6 @@ html:not(.js) .pre,.pre.done{display:none}
 @media(max-width:991px) and (orientation:landscape) and (pointer:coarse){.land{position:fixed;inset:0;z-index:20000;background:var(--plum);color:var(--cream);display:flex;flex-direction:column;gap:24rem;align-items:center;justify-content:center}}
 
 @media(prefers-reduced-motion:reduce){.mq,.pin::after{animation:none}}
+
+/* small caps line under the script: Montserrat 300, wide tracking */
+.l2,.pre_tag,.c1{font-family:"VDW Caps","VDW Sans",sans-serif;font-weight:300;letter-spacing:.45em;text-transform:uppercase}
