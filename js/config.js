@@ -9,7 +9,7 @@ window.VDW = {
   // Photos: put the file in assets/img/ and list it here as slot: 'file'. Unlisted slots stay labelled placeholders.
   // e.g. 'hero-a': 'hero-a.jpg'
   photos: {
-    'hero-a':'hero-a-blue.jpg','hero-b':'hero-b-blue.jpg',
+    
     'promise-1':'front.jpg','promise-2':'chair.jpg','promise-3':'care-wide.jpg',
     'quote-cutout':'night.jpg',
     'location-portrait':'waiting-portrait.jpg','location-wide':'room.jpg',

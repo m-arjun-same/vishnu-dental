@@ -132,7 +132,7 @@
     } else { var m = make(el, k); el.__play = function () { m.in(0); }; }
     el.classList.add('rv-in'); watch.push(el);
   });
-  function startReveals() { pending = watch.slice(); gsap.ticker.add(checkReveals); }
+  function startReveals() { var hs = $('#hero'); if (hs) hs.classList.add('is-in'); pending = watch.slice(); gsap.ticker.add(checkReveals); }
 
   /* ---------- sliders (old out -> new image in -> wait .8 -> new text in) ---------- */
   $$('[data-slider]').forEach(function (root) {
@@ -217,12 +217,10 @@
     var hb = $('.hero_bg'), hin = $('.hero_bg_in');
     gsap.set(hin, { transformOrigin: '50% 75%' });
     var ht = gsap.timeline({ scrollTrigger: st({ trigger: '.hero_area', start: 'top top', end: 'bottom bottom', scrub: true }) });
-    if (!mobile) {
-      ht.to('.hero_s', { y: function () { return -(1.25 * hb.offsetHeight - vh()); }, ease: E.Ease, duration: 0.6 }, 0)
-        .to(hb, { y: function () { return -(hb.offsetHeight - vh()); }, ease: E.Ease, duration: 0.6 }, 0)
-        .to('.hero_b', { y: function () { return 0.25 * hb.offsetHeight; }, ease: E.Ease, duration: 0.6 }, 0)   // the CTA rides with the picture, not the title
-        .to(hin, { scale: 2, ease: E.In, duration: 0.6 }, '-=0.2');
-    } else ht.to(hin, { scale: 2, ease: E.In, duration: 1 }, 0);
+    ht.to('.hero_big', { yPercent: -35, opacity: 0, ease: 'none', duration: 0.35 }, 0)
+      .to('.hero_left,.hero_right', { autoAlpha: 0, ease: 'none', duration: 0.2 }, 0)
+      .to('.hero_tilt', { scale: mobile ? 1.25 : 1.4, rotation: 8, ease: 'none', duration: 0.6 }, 0)
+      .to('.hero_tilt', { y: function () { return -0.12 * vh(); }, ease: 'none', duration: 0.6 }, 0);
     // S02 curved line
     gsap.fromTo('.arcT', { wordSpacing: 0 }, { wordSpacing: mobile ? 39 : 144, ease: 'none', scrollTrigger: st({ trigger: '.arch1', start: 'top bottom', end: 'bottom top', scrub: true }) });
     // parallax kinds
@@ -334,6 +332,17 @@
   $$('[data-open]').forEach(function (b) { b.addEventListener('click', function () { openModal(b.dataset.open); }); });
   $$('[data-close]').forEach(function (b) { if (b.tagName !== 'A') b.addEventListener('click', function () { closeAll(); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+
+  /* ---------- hero art: image source, pointer tilt, hover / tap pop ---------- */
+  $$('[data-img]').forEach(function (el) { var f = el.dataset.img; el.src = (window.VDW_IMG || {})[f] || 'assets/img/' + f; });
+  $$('[data-tilt]').forEach(function (art) {
+    var pop = $('.hero_pop', art);
+    if (window.matchMedia('(hover:hover)').matches) {
+      art.addEventListener('mouseenter', function () { art.classList.add('is-hot'); });
+      art.addEventListener('mousemove', function (e) { var r = art.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; gsap.to(pop.parentNode, { rotationY: x * 22, rotationX: -y * 18, x: x * 24, duration: 0.8, ease: 'power3', overwrite: 'auto' }); });
+      art.addEventListener('mouseleave', function () { art.classList.remove('is-hot'); gsap.to(pop.parentNode, { rotationY: 0, rotationX: 0, x: 0, duration: 1.2, ease: 'power3', overwrite: 'auto' }); });
+    } else art.addEventListener('click', function () { art.classList.add('is-hot'); setTimeout(function () { art.classList.remove('is-hot'); }, 900); });
+  });
 
   /* ---------- hero pins: floating card (desktop) / bottom sheet (mobile) ---------- */
   var tips = $$('.tip');
