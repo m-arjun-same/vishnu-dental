@@ -374,20 +374,26 @@
     if (Q.get('pre') === '1') first = true;
     html.classList.add('lock'); lenis.stop(); window.scrollTo(0, 0);
     var hin = $('.hero_bg_in'), items = $$('[data-pre]', pre).map(function (el) { return make(el, el.dataset.pre); });
-    gsap.set(hin, { scale: mobile ? 1.15 : 0.75, transformOrigin: '50% 0%' });
-    gsap.set(pre, { '--aw': mobile ? '40vw' : '24vw', '--ay': '104vh' });
+    gsap.set(hin, { scale: 1.15, transformOrigin: '50% 40%' });
+    /* tooth-shaped opening: a vector hole in the cover, centred on the drawn tooth, scaled until it clears the screen */
+    var tb = $('.pre_tooth').getBoundingClientRect(), k = tb.width / 48;
+    $('#pmc').setAttribute('transform', 'translate(' + (tb.left + 22 * k) + ' ' + (tb.top + 24.25 * k) + ')');
+    var hole = { s: 0 }, pms = $('#pms'), big = Math.max(window.innerWidth, window.innerHeight) * 0.6;
+    function setHole() { pms.setAttribute('transform', 'scale(' + hole.s + ')'); } setHole();
     var tl = gsap.timeline({ onComplete: finish });
     window.__pre = tl;
     if (first) {
-      tl.add(function () { items.forEach(function (m, i) { m.in(i * 0.05); }); }, 0)
-        .to('.pre_bg_a', { opacity: 0.05, duration: D.L, ease: E.Out }, 1.2).fromTo('.pre .frame', { opacity: 0 }, { opacity: 0.12, duration: D.L, ease: E.Out }, 1.2)
-        .fromTo('.pre_fill', { yPercent: -100 }, { yPercent: 0, y: 0, duration: 4, ease: E.loader }, 1.2);
-    } else gsap.set('.pre_in, .pre_bg', { autoAlpha: 0 });
-    tl.to(pre, { '--aw': mobile ? '50vw' : '36vw', '--ay': '15vh', duration: 1.5, ease: E.InOut }, first ? '>' : 0.1)
-      .to('.pre_in, .pre_bg', { autoAlpha: 0, duration: D.M, ease: E.Out }, '<')
-      .to(pre, { '--aw': '125vw', '--ay': '-100vh', duration: 2.4, ease: E.diveIn }, '<90%')
+      tl.to('.pre_draw', { strokeDashoffset: 0, duration: 1.4, ease: E.InOut }, 0.2)
+        .fromTo('.pre_leaf', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.6, ease: E.Out }, 1.2)
+        .add(function () { items.forEach(function (m, i) { m.in(i * 0.08); }); }, 0.6)
+        .fromTo('.pre_fill', { scaleX: 0 }, { scaleX: 1, duration: 2, ease: E.InOut }, 0.2)
+        .to({}, { duration: 0.3 });
+    } else gsap.set('.pre_in', { autoAlpha: 0 });
+    tl.to('.pre_in', { autoAlpha: 0, duration: 0.4, ease: E.Out }, first ? '>' : 0.1)
+      .to(hole, { s: k, duration: 0.5, ease: E.Out, onUpdate: setHole }, '<')
+      .to(hole, { s: big, duration: 1.5, ease: E.diveIn, onUpdate: setHole }, '>')
       .to(hin, { scale: 1, duration: 1.5, ease: E.InOut }, '<')
-      .add(function () { html.classList.remove('lock'); lenis.start(); startReveals(); }, '<25%');
+      .add(function () { html.classList.remove('lock'); lenis.start(); startReveals(); }, '<40%');
     setTimeout(function () { if (!finished) { tl.kill(); finish(); } }, 14000);   // loader failsafe
   }
 
